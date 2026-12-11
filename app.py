@@ -31,7 +31,7 @@ admin.add_view(ModelView(Albums, db.session, category="Albums"))
 # ROUTES
 # ==========================
 
-# Home page view
+# Home page 
 @app.route('/')
 def index():
     return render_template('index.html')
@@ -225,8 +225,12 @@ def add_membership():
             band_id = request.form.get('bandid')
             member_id = request.form.get('memberid')
             role = request.form.get('role')
-            start_year = request.form.get('startyear') or None
-            end_year = request.form.get('endyear') or None
+            
+            start_year = request.form.get('startyear')
+            end_year = request.form.get('endyear')
+            
+            start_year = int(start_year) if start_year else None
+            end_year = int(end_year) if end_year else None
 
             member = Members.query.get_or_404(member_id)
             band = Bands.query.get_or_404(band_id)
@@ -241,13 +245,11 @@ def add_membership():
             db.session.add(membership)
             db.session.commit()
 
-            flash(
-                f'Added membership for {member.MemberName} in {band.BandName}', 'success')
+            flash(f'Added membership for {member.MemberName} in {band.BandName}', 'success')
             return redirect(url_for('view_by_band'))
         except Exception as e:
             db.session.rollback()
-            flash(
-                f'Error adding membership for {member.MemberName} in {band.BandName}', 'danger')
+            flash(f'Error adding membership: {str(e)}', 'danger')
     return render_template('add_membership.html', bands=bands, members=members)
 
 
@@ -316,14 +318,20 @@ def add_album():
         try:
             album_title = request.form['albumtitle']
             release_year = request.form['releaseyear']
-            band_id = request.form['bandid']
+            band_ids = request.form.getlist('bandids')
 
             new_album = Albums(
                 AlbumTitle=album_title,
-                ReleaseYear=release_year,
-                BandID=band_id
+                ReleaseYear=release_year
             )
             db.session.add(new_album)
+            db.session.flush()
+
+            for band_id in band_ids:
+                band = Bands.query.get(band_id)
+                if band:
+                    new_album.bands.append(band)
+
             db.session.commit()
             flash(f'Added album: {album_title}', 'success')
             return redirect(url_for('view_by_band'))

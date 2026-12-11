@@ -26,6 +26,24 @@
             <ul>
                 {% for album in band.albums %}
                 <li>{{ album.AlbumTitle }} ({{ album.ReleaseYear }})</li>
+
+                {% if album.bands|length > 1 %}
+                <br>
+                <small>Collaborated with:
+                    {% for collab_band in album.bands if collab_band.BandID != band.BandID %}
+                    
+                     {{collab_band.BandName}}{% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                </small>
+                {% endif %}
+             </li>
+                {% endfor %}
+            </ul>
+
+
+
+
+
                 {% else %}
                 <li>No albums yet!</li>
                 {% endfor %}
