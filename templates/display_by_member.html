@@ -23,10 +23,10 @@
             <br>
             <h5>Albums</h5>
             <ul>
-                {% for album in m.band.albums %}
-                {% if m.StartYear <= album.ReleaseYear <=m.EndYear %}
-                <li>{{album.AlbumTitle}} ({{ album.ReleaseYear }})</li>
-                {%endif%}
+                  {% for album in m.band.albums %}
+                 {% if m.StartYear and album.ReleaseYear and (not m.EndYear or m.StartYear <= album.ReleaseYear <= m.EndYear) %}
+               <li>{{ album.AlbumTitle }} ({{ album.ReleaseYear }})</li>
+               {% endif %}
                 {% endfor %}
             </ul>
         </li>

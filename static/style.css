@@ -17,3 +17,67 @@ label {
   list-style-type: none;
 }
 
+
+
+section {
+    background: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+section h3 {
+    margin: 0 0 0.3rem 0;
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+
+section h3 a {
+    text-decoration: none;
+    color: #222;
+}
+
+section h3 a:hover {
+    color: #0d6efd;
+}
+
+section p {
+    margin: 0.2rem 0 1rem 0;
+    color: #666;
+    font-size: 0.95rem;
+}
+
+section h4 {
+    margin: 1.1rem 0 0.4rem 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #444;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+section ul {
+    margin: 0;
+    padding-left: 1.1rem;
+}
+
+section li {
+    margin-bottom: 0.75rem;
+    line-height: 1.6;
+    color: #333;
+
+}
+
+section li a {
+    text-decoration: none;
+    color: #0d6efd;
+}
+
+section small {
+    display: block;
+    color: #777;
+    font-size: 0.85rem;
+    margin-top: 0.1rem;
+}
