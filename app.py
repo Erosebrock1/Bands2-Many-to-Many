@@ -348,3 +348,13 @@ def add_album():
 # Run the app if this file is launched via Python (instead of flask run --debug)
 if __name__ == '__main__':
     app.run(debug=True)
+
+
+#=========================
+#ALBUM VIEW
+#=========================
+
+@app.route('/albums/view')
+def view_albums():
+    albums = Albums.query.all()
+    return render_template('display_albums.html', albums=albums)
