@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %} {{super()}} - Albums {% endblock %}
+{% block content %}
+<h2>Albums</h2>
+
+{% for album in albums %}
+<section>
+    <h3>{{ album.AlbumTitle }} ({{ album.ReleaseYear }})</h3>
+    <p>
+        <strong>Collaborated with:</strong>
+        {% if album.bands %}
+            {% for band in album.bands %}
+                <a href="{{ url_for('view_band', id=band.BandID) }}">{{ band.BandName }}</a>{% if not loop.last %}, {% endif %}
+            {% endfor %}
+        {% else %}
+            <em>No bands linked</em>
+        {% endif %}
+    </p>
+</section>
+<hr>
+{% else %}
+<p>No albums yet.</p>
+{% endfor %}
+{% endblock %}
